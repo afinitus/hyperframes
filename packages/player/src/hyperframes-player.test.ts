@@ -2302,6 +2302,18 @@ describe("HyperframesPlayer volume and mute", () => {
     expect(player.volume).toBe(0);
   });
 
+  it("falls back to 1 for a non-numeric volume", () => {
+    player.setAttribute("audio-src", "https://cdn.example.com/narration.mp3");
+    document.body.appendChild(player);
+
+    player.setAttribute("volume", "abc");
+    expect(player.volume).toBe(1);
+    expect(mockAudio.volume).toBe(1);
+
+    player.volume = NaN;
+    expect(player.volume).toBe(1);
+  });
+
   it("dispatches volumechange event when volume changes", () => {
     document.body.appendChild(player);
 
