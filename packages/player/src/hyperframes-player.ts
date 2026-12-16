@@ -429,7 +429,8 @@ class HyperframesPlayer extends HTMLElement {
         this._applyAudioLock(val !== null);
         break;
       case "volume": {
-        const v = Math.max(0, Math.min(1, parseFloat(val || "1")));
+        const parsed = parseFloat(val || "1");
+        const v = Number.isNaN(parsed) ? 1 : Math.max(0, Math.min(1, parsed));
         this._volume = v;
         this._syncVideoAudio();
         this._media.updateVolume(v);
