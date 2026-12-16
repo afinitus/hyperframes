@@ -1,4 +1,5 @@
 import { GSAP_DEFAULT_DURATION } from "./gsapConstants.js";
+import { sameInstant } from "./timeSpans.js";
 
 export interface ObjectArrayKeyframeTiming {
   percentages: number[];
@@ -45,10 +46,8 @@ export function getCompatibleObjectArrayKeyframeTiming(
   if (!timing) return null;
   const stepsAuthorDuration = durations.some((duration) => duration !== undefined);
   if (!stepsAuthorDuration || outerDuration === undefined) return timing;
-  if (
-    typeof outerDuration === "number" &&
-    Math.abs(outerDuration - timing.totalDuration) <= Number.EPSILON
-  ) {
+  // The steps' sum carries float error that grows with the total (1.1 + 2.2 is 3.3000000000000003).
+  if (typeof outerDuration === "number" && sameInstant(outerDuration, timing.totalDuration)) {
     return timing;
   }
   return null;
