@@ -64,4 +64,11 @@ describe("getCompatibleObjectArrayKeyframeTiming", () => {
     expect(getCompatibleObjectArrayKeyframeTiming([0.25, 0.75], 2)).toBeNull();
     expect(getCompatibleObjectArrayKeyframeTiming([0.25, 0.75], "1")).toBeNull();
   });
+
+  it("accepts an outer duration that matches the steps' sum up to float rounding", () => {
+    // 1.1 + 2.2 is 3.3000000000000003 in floating point.
+    expect(getCompatibleObjectArrayKeyframeTiming([1.1, 2.2], 3.3)).not.toBeNull();
+    expect(getCompatibleObjectArrayKeyframeTiming([19.8, 6.4], 26.2)).not.toBeNull();
+    expect(getCompatibleObjectArrayKeyframeTiming([1, 2], 3.0000001)).toBeNull();
+  });
 });
