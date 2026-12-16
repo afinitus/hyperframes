@@ -311,6 +311,9 @@ try {
           String(FPS),
           "-i",
           pat,
+          // frames-<NAME>/ keeps a longer earlier bake's frames past f(N-1); encode only this bake's N.
+          "-frames:v",
+          String(N),
           "-c:v",
           "libx264",
           "-pix_fmt",
@@ -335,7 +338,7 @@ try {
   if (status === 0) console.log(`[${NAME}] encoded → ${mp4}`);
   else
     console.warn(
-      `[${NAME}] ffmpeg unavailable (status ${status}) — encode manually:\n  ffmpeg -y -framerate ${FPS} -i ${pat} -c:v libx264 -pix_fmt yuv420p -g 1 -crf 16 -movflags +faststart ${mp4}`,
+      `[${NAME}] ffmpeg unavailable (status ${status}) — encode manually:\n  ffmpeg -y -framerate ${FPS} -i ${pat} -frames:v ${N} -c:v libx264 -pix_fmt yuv420p -g 1 -crf 16 -movflags +faststart ${mp4}`,
     );
   if (coords) {
     replaceFile(join(OUT, NAME + "-coords.json"), JSON.stringify(coords));
